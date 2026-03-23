@@ -113,9 +113,12 @@ http://127.0.0.1:5000
 ⚠️ Critical Detection Logic
 
 Parameter| Condition
-Hemoglobin| < 12
-Glucose| > 250
-Potassium| > 6
+---
+Hemoglobin | < 12
+
+Glucose | > 250
+
+Potassium | > 6
 
 ---
 
@@ -152,6 +155,7 @@ Potassium| > 6
 👨‍💻 Author
 
 Harsh Kumar
+---
 💡 Developer | 🚀 Innovator
 
 ---
