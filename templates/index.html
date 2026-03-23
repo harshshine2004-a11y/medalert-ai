@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Critical Diagnostic Alerts</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .left {
+            width: 70%;
+        }
+
+        .right {
+            width: 30%;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .upload-box {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid gray;
+            text-align: center;
+        }
+
+        .critical {
+            background-color: red;
+            color: white;
+        }
+
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .graph-box {
+            height: 200px;
+            background: #eaeaea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<h1>Critical Diagnostic Alerts</h1>
+
+<div class="upload-box">
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Upload Lab Report</button>
+    </form>
+
+    <h3>Total Critical Alerts: {{ critical_count }}</h3>
+</div>
+
+<div class="container">
+
+    <!-- LEFT TABLE -->
+    <div class="left">
+        <table id="dataTable">
+            <tr>
+                <th>Patient</th>
+                <th>Test</th>
+                <th>Value</th>
+                <th>Status</th>
+                <th>Risk Level</th>
+                <th>Action</th>
+            </tr>
+
+            {% for row in alerts %}
+            <tr class="{{ 'critical' if row.status == 'Critical' else '' }}">
+                <td>
+                   <a href="/patient/{{ row.patient }}">
+                    {{ row.patient }}
+                   </a>
+                </td>
+                <td>{{ row.test }}</td>
+                <td>{{ row.value }}</td>
+                <td>{{ row.status }}</td>
+                <td>{{ row.risk }}</td>
+                <td>
+                    <button onclick="freezeTable(this)">
+                        Acknowledge
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right">
+
+        <h3>📊 Analytics Graph</h3>
+
+        <canvas id="myChart"></canvas>
+
+        <p><b>Recovery Status:</b></p>
+        <p>✔ Stable Patients: 5</p>
+        <p>⚠ Critical Patients: {{ critical_count }}</p>
+
+    </div>
+
+</div>
+
+<!-- ✅ JS ADDED HERE -->
+<script>
+function freezeTable(btn) {
+
+    // Button change
+    btn.disabled = true;
+    btn.innerText = "✔ Acknowledged";
+
+    // Select table
+    let table = document.getElementById("dataTable");
+
+    // Freeze table
+    table.style.pointerEvents = "none";
+    table.style.opacity = "0.6";
+    table.style.filter = "grayscale(50%)";
+}
+</script>
+
+<script src="{{ url_for('static', filename='graph.js') }}"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Details</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section h3 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+            color: #333;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .value {
+            color: #222;
+        }
+
+        ul {
+            margin-top: 5px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 15px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🧑 Patient Details</h2>
+
+    <!-- PERSONAL INFO -->
+    <div class="section">
+        <h3>Personal Information</h3>
+
+        <div class="row">
+            <span class="label">Patient ID:</span>
+            <span class="value">{{ data.id }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Name:</span>
+            <span class="value">{{ data.name }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Age:</span>
+            <span class="value">{{ data.age }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Gender:</span>
+            <span class="value">{{ data.gender }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Mobile:</span>
+            <span class="value">{{ data.mobile }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Address:</span>
+            <span class="value">{{ data.address }}</span>
+        </div>
+    </div>
+
+    <!-- MEDICAL INFO -->
+    <div class="section">
+        <h3>Medical Information</h3>
+
+        <div class="row">
+            <span class="label">Doctor:</span>
+            <span class="value">{{ data.doctor }}</span>
+        </div>
+
+        <div class="row">
+            <span class="label">Disease:</span>
+            <span class="value">{{ data.disease }}</span>
+        </div>
+
+        <p><b>Tests Done:</b></p>
+        <ul>
+            {% for t in data.tests %}
+            <li>{{ t }}</li>
+            {% endfor %}
+        </ul>
+
+        <p><b>Medicines:</b></p>
+        <ul>
+            {% for m in data.medicines %}
+            <li>{{ m }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <a href="/" class="back-btn">⬅ Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
